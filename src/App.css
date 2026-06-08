@@ -1,0 +1,433 @@
+/* ── Theme variables ──────────────────────────── */
+.app--light {
+  --bg: linear-gradient(135deg, #f0f4ff 0%, #e8eaf6 100%);
+  --card-bg: #ffffff;
+  --text: #2c3e50;
+  --text-muted: #7f8c8d;
+  --border: #e0e0e0;
+  --primary: #667eea;
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --shadow: rgba(0, 0, 0, 0.08);
+  --code-bg: #eef2ff;
+  --code-text: #667eea;
+  --input-bg: #ffffff;
+}
+
+.app--dark {
+  --bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  --card-bg: #252540;
+  --text: #f0f0f0;
+  --text-muted: #a0a0b0;
+  --border: #3a3a55;
+  --primary: #8b9cf5;
+  --primary-gradient: linear-gradient(135deg, #8b9cf5 0%, #a78bd9 100%);
+  --shadow: rgba(0, 0, 0, 0.4);
+  --code-bg: #3a3a55;
+  --code-text: #c7d2fe;
+  --input-bg: #1a1a2e;
+}
+
+/* ── App shell ─────────────────────────────────── */
+.app {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 2.5rem 1.5rem;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.app-header {
+  max-width: 1100px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.app-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+.app-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.app-subtitle code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* ── Main grid ─────────────────────────────────── */
+.app-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 800px) {
+  .app-main {
+    grid-template-columns: 1fr 1fr;
+  }
+  .demo-card--wide {
+    grid-column: span 2;
+  }
+}
+
+/* ── Demo cards ────────────────────────────────── */
+.demo-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 20px var(--shadow);
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.demo-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text);
+}
+
+.demo-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--code-bg);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.demo-description {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+
+.demo-state {
+  margin-top: 1rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--code-bg);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+}
+
+.state-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.state-value {
+  color: var(--code-text);
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-weight: 700;
+}
+
+/* ── Buttons ───────────────────────────────────── */
+.toggle-button {
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--primary-gradient);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.toggle-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow);
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.counter-button {
+  flex: 1;
+  padding: 0.7rem;
+  background: var(--card-bg);
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.counter-button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.counter-value {
+  flex: 0 0 80px;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  color: var(--primary);
+}
+
+.reset-button {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.reset-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ── Username input ────────────────────────────── */
+.username-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: var(--input-bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.username-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--code-bg);
+}
+
+.username-greeting {
+  margin-top: 0.85rem;
+  padding: 0.65rem 1rem;
+  background: var(--code-bg);
+  color: var(--text);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+/* ── To-do list ────────────────────────────────── */
+.add-todo-button {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--primary-gradient);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  font-family: inherit;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: all 0.2s;
+}
+
+.add-todo-button:hover {
+  transform: translateY(-2px);
+}
+
+.empty-list {
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 1.5rem 0;
+  margin: 0;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--code-bg);
+  border-radius: 8px;
+  transition: opacity 0.2s;
+}
+
+.todo-item--done {
+  opacity: 0.55;
+}
+
+.todo-item--done .todo-text {
+  text-decoration: line-through;
+}
+
+.todo-label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.todo-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.todo-text {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.todo-remove {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.todo-remove:hover {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+}
+
+/* ── Debug card ────────────────────────────────── */
+.debug-card {
+  background: #1a1a2e;
+  color: #f0f0f0;
+}
+
+.debug-card .demo-title {
+  color: #c7d2fe;
+}
+
+.debug-content {
+  background: #252540;
+  color: #86efac;
+  padding: 1rem;
+  border-radius: 8px;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  margin: 0 0 0.85rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.debug-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #a0a0b0;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.debug-note code {
+  background: #252540;
+  color: #c7d2fe;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.clear-all-button {
+  padding: 0.45rem 0.85rem;
+  background: transparent;
+  color: #e74c3c;
+  border: 1px solid #e74c3c;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.clear-all-button:hover {
+  background: #e74c3c;
+  color: white;
+}
+
+/* ── Footer ───────────────────────────────────── */
+.app-footer {
+  max-width: 1100px;
+  margin: 2.5rem auto 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+.app-footer code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
